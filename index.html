@@ -5937,7 +5937,7 @@ function migrateProgramRev() {
   saveState();
 }
 
-const SUGGESTIONS_REV = 20;
+const SUGGESTIONS_REV = 21;
 
 /* Rev 16 — every prescription restructured into THIS WEEK / LAST TIME / WHY.
    The previous format buried the number to lift inside the reasoning, which
@@ -5947,89 +5947,89 @@ const coachSuggestions = {
 
   /* ===== BODY A ===== */
   "hack squat (quad isolation)":
-    "THIS WEEK: 25kg × 10-12 × 5 sets · RIR 3 — rest 2:00, hold the clock\n" +
+    "THIS WEEK: 27.5kg × 10-12 × 5 sets · RIR 3\n" +
     "LAST TIME: 25kg × 10,10,10,10,10 · RIR 3\n" +
-    "WHY: Holding the load; the issue is the clock. Your rests ran 5:09, 5:06, 5:25, 4:06 against a 2:00 target — roughly 12 minutes on this exercise alone, and it is why the session hit 84 minutes. The reps say the load is right. Get the rest down before adding weight.",
+    "WHY: Up 2.5. Five identical sets at RIR 3 with no form note, second time running. This lift is the most reliable progression in the program.",
   "hammer iso-lateral row (back)":
     "THIS WEEK: 100kg × 10-12 × 4 sets · RIR 1\n" +
-    "LAST TIME: 110kg × 10, 110kg × 8, then 100kg × 10,10 · RIR 1\n" +
-    "WHY: Down to 100, your call and the right one. You wrote that 110 would not go through a good range, and you corrected mid-session — that is the technique ceiling doing its job. 100 for 10 clean reps is worth more than 110 for a partial. Build to 12 here before going back up.",
+    "LAST TIME: 100kg × 12,12,10,10 · RIR 1\n" +
+    "WHY: Holding. Two sets at the top of the range and two at the bottom. Get 12 on all four before going back toward 110 — the range is what you dropped to 100 to fix.",
   "day1::db incline press (chest)":
-    "THIS WEEK: 32kg per hand × 8 × 4 sets · RIR 1\n" +
-    "LAST TIME: 30kg × 8,8,8,8 · RIR 1\n" +
-    "WHY: Up 2, earned. Four clean sets at 30 was the condition and it took three weeks to get there. Same rule applies at 32: drop 2kg when a set will not give you 8.",
+    "THIS WEEK: 30kg per hand × 8-10 × 4 sets · RIR 1 — progress by reps, not load\n" +
+    "LAST TIME: 30kg × 8,8,8 then a failed fourth set at 0 reps\n" +
+    "WHY: 32 is off the table for now, and the reason matters: you could not get them into position, which is a different problem from not being able to press them. The fourth set at zero was the cost of spending energy trying. So the load is capped by the unrack, and reps become the progression lane — 8-10 now, 10-12 next. If you want to get past 30, the kick-up is the thing to practise: dumbbells on the thighs seated, then drive one knee at a time as you lie back.",
   "machine hip thrust (glute iso)":
-    "THIS WEEK: 105kg × 8-10 × 3 sets · RIR 1\n" +
-    "LAST TIME: 105kg × 8,8,8 · RIR 1\n" +
-    "WHY: Holding. The jump to 105 cost two reps a set, which is expected. Get 10 on all three before 110, and keep watching for the arms taking load.",
+    "THIS WEEK: 110kg × 8-10 × 3 sets · RIR 2\n" +
+    "LAST TIME: 105kg × 10,10,10 · RIR 2\n" +
+    "WHY: Up 5, earned. 10 on all three was the condition and you delivered it clean. Arms taking load is still the ceiling here, not a number.",
   "hammer shoulder press":
     "THIS WEEK: 27.5kg/side × 8-10 × 3 sets · RIR 2\n" +
-    "LAST TIME: 27.5kg × 9,9,9 · RIR 2\n" +
-    "WHY: Holding, one rep short. 8,8,8 became 9,9,9 — moving in the right direction. 10 on all three takes you to 30.",
+    "LAST TIME: 27.5kg × 10,10,5 + drop · RIR 2\n" +
+    "WHY: Holding. You wrote that the last set 'suddenly dropped a lot' — 10,10 then 5 is a cliff, not a taper. That usually means the first two sets ran closer to failure than they felt. Hold 27.5 and aim for 9,9,9 rather than 10,10,5; the even shape is worth more than the first-set number.",
   "cable triceps pushdown, rope":
-    "THIS WEEK: 23.75kg × 8-10 × 3 sets · RIR 1 — in the superset\n" +
-    "LAST TIME: 21.75kg × 8,8,9 · RIR 1 (supersetted, rests 1:21 / 0:00 / 0:42)\n" +
-    "WHY: Up 2. The reps look like a step back from 23.75 × 10,10,10 two weeks ago, but that session had 2+ minutes between sets and this one was a true superset with almost none. Same load does fewer reps on 40 seconds' rest — that is the superset working, not the load being wrong. 8-10 is the right target while it stays paired with the curl.",
+    "THIS WEEK: 23.75kg × 8-10 × 3 sets · RIR 1\n" +
+    "LAST TIME: 23.75kg × 8,8,8 · RIR 2\n" +
+    "WHY: Holding. Three sets at the bottom of the range rated RIR 2 — there is a rep in there. Get 10 on all three before the next notch.",
   "ez bar curl (biceps)":
-    "THIS WEEK: 22.5kg × 10-12 × 3 sets · RIR 1\n" +
-    "LAST TIME: 20kg × 10,10,10 · RIR 2\n" +
-    "WHY: Up 2.5, earned. Three straight sets of 10 with full rests, rated RIR 2 — the first time this has held 10 on the third set rather than needing a rest-pause.",
+    "THIS WEEK: 20kg × 10-12 × 3 sets · RIR 1\n" +
+    "LAST TIME: 20kg × 10,10,5 + drop · RIR 1\n" +
+    "WHY: Correcting myself — I prescribed 22.5 and you told me the bar only goes in 5kg steps, so that load does not exist. 25 is a 25% jump and you said it felt too heavy, which it would. Stay at 20 and build reps: three sets of 12 first, then 25 will go for 6-8.",
 
   /* ===== BODY B ===== */
   "day2::iso-lateral kneeling leg curl":
     "THIS WEEK: 17.5kg × 12-15 × 4 sets · RIR 1\n" +
-    "LAST TIME: 17.5kg × 12,12,11,10 · RIR 1\n" +
-    "WHY: Holding. The cut from five sets to four worked exactly as intended — the tail went from 12,12,10,8,7 to 12,12,11,10. Same load, far less junk volume. Build to 12 on all four.",
+    "LAST TIME: 17.5kg × 12,10,10,10 · RIR 1\n" +
+    "WHY: Holding. First set at 12 and three at 10 — consistent, just not yet at the top of the range. Four at 12 takes you to 20.",
   "hammer iso-lat lat pulldown (back)":
-    "THIS WEEK: 70kg × 10-12 × 4 sets · RIR 1\n" +
-    "LAST TIME: 70kg × 12,12,12,10 · RIR 1\n" +
-    "WHY: Holding, one set short. Three at 12 and a fourth at 10. That fourth set takes you to 72.5.",
+    "THIS WEEK: 72.5kg × 10-12 × 4 sets · RIR 1\n" +
+    "LAST TIME: 70kg × 12,12,12,12 · RIR 2\n" +
+    "WHY: Up 2.5, earned. Four sets of 12 at the top of the range, and rated RIR 2 against a prescribed 1. Cleanest set of numbers in the week.",
   "hammer flat press":
-    "THIS WEEK: 60kg × 10-12 × 4 sets · RIR 1\n" +
-    "LAST TIME: 60kg × 10,10,10,10 · RIR 1\n" +
-    "WHY: Holding. Four sets at the bottom of the range after a 2.5kg step is exactly right. Build to 12 before 62.5.",
+    "THIS WEEK: 60kg × 10-12 × 4 sets · RIR 1 — STOP AT RIR 1, do not go to failure\n" +
+    "LAST TIME: 60kg × 12,12,6,6 · RIR 0\n" +
+    "WHY: Same load as three weeks ago, four fewer total reps. On Nov 26 at RIR 1 this gave 10,10,10,10 — forty reps. Taking the early sets to failure gave you 12,12 and then halved the back half: thirty-six. Failure on set two is paid for by sets three and four, and on a four-set exercise that trade never comes out ahead. Leave one rep in every set.",
   "single-leg calf raise on leg press":
-    "THIS WEEK: 65kg × 10-12 × 5 sets · RIR 1\n" +
-    "LAST TIME: 60kg × 12,12,12,12,12 · RIR 1\n" +
-    "WHY: Up 5. Five sets at the top of the range at RIR 1, second week running. This lift is now progressing cleanly after a month of being too light to count.",
+    "THIS WEEK: 70kg × 10-12 × 5 sets · RIR 1\n" +
+    "LAST TIME: 65kg × 12,12,12,12,12 · RIR 1\n" +
+    "WHY: Up 5. Five sets at the top of the range at RIR 1, third week running. This went from your most under-loaded lift to your most consistent one.",
   "day2::db lateral raise":
     "THIS WEEK: 12kg × 12-15 × 3 sets · RIR 1\n" +
-    "LAST TIME: 12kg × 10,11,10 · RIR 1\n" +
-    "WHY: Holding. Creeping up — 10,10,10 became 10,11,10. Get 12 on all three before 14.",
+    "LAST TIME: 12kg × 11,11,11 · RIR 1\n" +
+    "WHY: Holding. 10,11,10 became 11,11,11 — creeping up a rep at a time, which is what a correct load looks like. 12 on all three takes you to 14.",
   "incline db curl":
     "THIS WEEK: 8kg × 10-12 × 3 sets · RIR 1\n" +
-    "LAST TIME: 8kg × 10,10,10 · RIR 1 — full rests, no drop needed\n" +
-    "WHY: Holding, and worth noting: three straight sets at 8kg with real rest between them. For three weeks this needed a drop to 6kg on the third set. Build to 12 before 10kg.",
+    "LAST TIME: 8kg × 10,10,10 · RIR 1\n" +
+    "WHY: Holding. Three clean sets of 10 — the second and third ran straight on from the one before, so this is still effectively a rest-pause cluster. Either take real rests and get 12, or keep the cluster and treat 10,10,10 as the standard.",
 
   /* ===== BODY C ===== */
   "romanian deadlift (pad-elevated)":
-    "THIS WEEK: 115kg × 6-8 × 4 sets · RIR 3 — bring straps\n" +
-    "LAST TIME: 115kg × 6,6,6,6 · RIR 3 (grip failed, no straps)\n" +
-    "WHY: Holding. The reps fell from 8 to 6 and your grip was the reason, not your hamstrings — RIR 3 says the posterior chain had plenty left. Straps turn this back into a hamstring exercise. No pause at the top.",
+    "THIS WEEK: 120kg × 6-8 × 4 sets · RIR 2\n" +
+    "LAST TIME: 130kg × 5, then 115kg × 8,8,8 · RIR 3\n" +
+    "WHY: Up 5, splitting the difference with your own experiment. 130 for 5 at RIR 3 says there is real room, and 115 for three sets of 8 at RIR 3 says 115 is now easy. 120 is the honest step — you asked a while back not to move this one quickly, and that still holds. Straps on. No pause at the top.",
   "belt squat (spine-free)":
     "THIS WEEK: 120kg × 8-10 × 4 sets · RIR 2\n" +
     "LAST TIME: 120kg × 8,8,8,8 · RIR 2\n" +
-    "WHY: Holding where you put it. You took 110 to 120 on your own and held four sets of 8 at RIR 2 — fair, and the shape is more consistent than the 8,10,10,8 you got at 110. Get 10 on all four before 125. Arms taking load is still the ceiling.",
+    "WHY: Holding, second week. Four identical sets of 8 is the bottom of the range — consistent but not moving. Get 10 on all four before 125. Arms taking load is the ceiling.",
   "hammer high row (back)":
-    "THIS WEEK: 67.5kg × 10-12 × 4 sets · RIR 2\n" +
-    "LAST TIME: 65kg × 11,11,11,11 · RIR 2\n" +
-    "WHY: Up 2.5. Four identical sets of 11 in the middle of the range — the most consistent set of numbers in the whole log this week.",
+    "THIS WEEK: 67.5kg × 10-12 × 4 sets · RIR 2 — STOP AT RIR 2\n" +
+    "LAST TIME: 67.5kg × 10,10,7,5 · RIR 0\n" +
+    "WHY: This one cost more than the flat press. At 65kg stopping two short you got 11,11,11,11 — forty-four reps. At 67.5 to failure you got thirty-two, a load increase that bought twelve fewer reps and a third of your tonnage. The load is fine; the first two sets at 10 prove it. Stop two reps short and the back half holds.",
   "day3::db incline press (chest)":
     "THIS WEEK: 30kg per hand × 8-10 × 3 sets · RIR 1\n" +
-    "LAST TIME: 30kg × 9,8,8 · RIR 1 (28s were taken)\n" +
-    "WHY: Up to 30 and the rep range comes down to match. You were forced onto 30 when the 28s were in use and got 9,8,8 — that is a working load, not an accident. This is now closer to your Body A press, so treat it as a second heavy exposure rather than a volume one.",
+    "LAST TIME: 30kg × 8,8 then 26kg × 8 · RIR 1\n" +
+    "WHY: Holding. Two sets at 30 then a drop to 26 — same pattern as Body A, and the same cause. Drop to 28 rather than 26 for the last set; a 4kg cut is more than the set needs.",
   "machine hip adduction (adductors)":
-    "THIS WEEK: 32.5kg × 12-15 × 3 sets · RIR 1\n" +
-    "LAST TIME: 30kg × 15,15 (2 sets) · RIR 2\n" +
-    "WHY: Up 2.5 — 15 reps on both sets was the condition. You only got two sets in; the third is the one to protect when the session runs long.",
+    "THIS WEEK: 50kg × 12-15 × 3 sets · RIR 1\n" +
+    "LAST TIME: 50kg × 12,10,12 · RIR 3\n" +
+    "WHY: Holding where you put it. You jumped 32.5 straight to 50 and still rated it RIR 3, so my increments on this one have been far too timid. Build to 15 on all three at RIR 1 before moving — the reps have somewhere to go before the load does.",
   "smith machine seated calf raise (soleus)":
-    "THIS WEEK: 70kg × 12-15 × 3 sets · RIR 1 — do this one first if time is tight\n" +
-    "LAST TIME: not performed (Nov 29); before that 65kg × 15,15,17 · RIR 2\n" +
-    "WHY: Up 5 from the last time it was actually done. This is now the third session in five where it has been cut for time — it sits last and pays for every overrun ahead of it. Calves are at 8 sets a week with it and 5 without.",
+    "THIS WEEK: 70kg × 12-15 × 3 sets · RIR 1\n" +
+    "LAST TIME: 70kg × 12,12,12 · RIR 2\n" +
+    "WHY: Holding. Three sets at 12 rated RIR 2 — the bottom of the range with something left. 15 on all three takes you to 75. Knees at 90°, 2-sec pause at the bottom.",
   "overhead cable triceps ext.":
-    "THIS WEEK: 15kg × 12-15 × 3 sets · RIR 1 — one load, all three sets\n" +
-    "LAST TIME: 15kg × 15, then 16kg × 8 + drop, 16kg × 4 · RIR 1\n" +
-    "WHY: Holding at 15 and keeping it there. You hit 15 reps on the opening set, then moved up to 16kg mid-exercise and got 8 and 4. Changing load inside an exercise makes the series unreadable. Three sets at 15kg, then we move together.",
+    "THIS WEEK: one notch above 14.75kg × 12-15 × 3 sets · RIR 1\n" +
+    "LAST TIME: 14.75kg × 15,15,13 · RIR 1\n" +
+    "WHY: Up one. Two sets at the top of the range and a third at 13 clears the bar. Overhead is the lengthened position for the long head, which is why this holds its slot.",
   "cable lat pullover":
     "THIS WEEK: 22.5kg × 12-15 × 3 sets · RIR 1\n" +
     "LAST TIME: 21.75kg × 12, 11, then straight on 4 · RIR 1\n" +
